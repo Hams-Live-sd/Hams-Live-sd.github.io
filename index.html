@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hams Live</title>
+<style>
+body{font-family:system-ui;background:#f4f4f5;margin:0;padding:16px}
+h1{text-align:center}
+.card{background:#fff;padding:16px;border-radius:14px;margin:12px auto;max-width:520px;box-shadow:0 2px 10px #0001}
+input,textarea{width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;font-size:16px}
+button{background:#f97316;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:16px;cursor:pointer;width:100%}
+button:disabled{background:#ccc}
+.del{background:#dc2626;width:auto;padding:8px 12px}
+a.wa{display:inline-block;background:#16a34a;color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none}
+.meta{color:#666}
+</style>
+</head>
+<body>
+<h1>Hams Live</h1>
+<div class="card" id="authBox">
+<button id="loginBtn">تسجيل الدخول بـ Google</button>
+</div>
+<div class="card" id="formBox" style="display:none">
+<p id="userName"></p>
+<input id="title" placeholder="عنوان الشغلانة">
+<textarea id="desc" placeholder="الوصف"></textarea>
+<input id="city" placeholder="المدينة">
+<input id="salary" placeholder="المرتب">
+<input id="phone" placeholder="رقم الواتساب، مثال 2499xxxxxxxx">
+<button id="addBtn">انشر الشغلانة</button>
+<br><br>
+<button id="logoutBtn" style="background:#374151">تسجيل الخروج</button>
+</div>
+<div id="jobs"></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, addDoc, deleteDoc, doc, query, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyD68iPeeMR24Jja8GMFeHb38WxwBsaQRvk",
+  authDomain: "hams-live.firebaseapp.com",
+  projectId: "hams-live",
+  storageBucket: "hams-live.firebasestorage.app",
+  messagingSenderId: "533346193249",
+  appId: "1:533346193249:web:28dbace8ce0bbc899c3f20"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+let user = null;
+loginBtn.onclick = () => signInWithPopup(auth, new GoogleAuthProvider());
+logoutBtn.onclick = () => signOut(auth);
+onAuthStateChanged(auth, u => {
+  user = u;
+  authBox.style.display = u ? "none" : "block";
+  formBox.style.display = u ? "block" : "none";
+  if (u) userName.textContent = "مرحب " + (u.displayName || u.email);
+});
+addBtn.onclick = async () => {
+  if (!title.value.trim()) return alert("اكتب العنوان");
+  addBtn.disabled = true;
+  await addDoc(collection(db, "jobs"), {
+    title: title.value, desc: desc.value, city: city.value,
+    salary: salary.value, phone: phone.value,
+    ownerId: user.uid, ownerName: user.displayName || "",
+    createdAt: serverTimestamp()
+  });
+  title.value = desc.value = city.value = salary.value = phone.value = "";
+  addBtn.disabled = false;
+};
+const q = query(collection(db, "jobs"), orderBy("createdAt", "desc"));
+onSnapshot(q, snap => {
+  jobs.innerHTML = "";
+  snap.forEach(d => {
+    const j = d.data();
+    const div = document.createElement("div");
+    div.className = "card";
+    div.innerHTML = `<h3></h3><p></p><p class="meta"></p><a class="wa" target="_blank">واتساب</a> `;
+    div.querySelector("h3").textContent = j.title;
+    div.querySelector("p").textContent = j.desc;
+    div.querySelector(".meta").textContent = [j.city, j.salary, j.ownerName].filter(Boolean).join(" | ");
+    div.querySelector("a").href = "https://wa.me/" + (j.phone || "").replace(/\D/g, "");
+    if (user && user.uid === j.ownerId) {
+      const b = document.createElement("button");
+      b.className = "del"; b.textContent = "حذف";
+      b.onclick = () => deleteDoc(doc(db, "jobs", d.id));
+      div.appendChild(b);
+    }
+    jobs.appendChild(div);
+  });
+});
+</script>
+</body>
+</html>
