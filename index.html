@@ -1,43 +1,30 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>همس ليف</title>
-<style>
-body{margin:0;background:#0d0d12;color:#fff;font-family:sans-serif;padding:16px}
-h1{color:#f5c542;text-align:center;margin:8px}
-.center{text-align:center}.grey{color:#aaa}
-input{width:100%;box-sizing:border-box;padding:14px;margin:6px 0;background:#1a1a24;color:#fff;border:1px solid #333;border-radius:12px}
-button{width:100%;padding:14px;margin:5px 0;background:#ff2e7e;color:#fff;border:0;border-radius:12px;font-weight:bold;font-size:16px}
-.card{background:#1a1a24;padding:16px;margin:8px 0;border-radius:12px}
-.seats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0}
-.seat{width:56px;height:56px;border-radius:50%;background:#2a2a3a;display:flex;align-items:center;justify-content:center;font-size:24px}
-.seat.on{background:#ff2e7e}
-.tabs{display:flex;position:fixed;bottom:0;right:0;left:0;background:#1a1a24}
-.tabs button{background:none;font-size:24px}
-#app{padding-bottom:80px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.gift{background:#1a1a24;border-radius:12px;padding:8px;text-align:center;font-size:11px}
-.gift b{font-size:26px;display:block}.gold{color:#f5c542}
-#rain{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;text-align:center;font-size:26px;font-weight:bold;z-index:9}
-</style>
-</head>
-<body>
-<div id="rain" onclick="collectRain()">🌧️💰🌧️💰🌧️<br>اضغط بسرعة واجمع</div>
-<div id="app"></div>
-<script>
-let logged=false,myName='',tab=0,coins=6000,foul=12500,isVip=false,unlocked=false,follow=false,priv=false,onMic=false,room=null;
-let pkMine=0,pkOther=0,raining=false,rainGot=0;
-let msgs=[],roomChat=['سارة: أهلاً بيكم في الغرفة 🌹','نور: مساء الخير يا جماعة'];
-const rooms=[
-{name:'غرفة الونسة السودانية',host:'سارة',seats:12,listeners:340},
-{name:'سهرة الغناء',host:'نور',seats:8,listeners:512},
-{name:'مسابقات وجوائز',host:'ريم',seats:20,listeners:890}];
-const packs=[[1000,50000],[5000,200000],[10000,350000],[50000,1500000]];
-const gifts=[['❤️ قلب',10],['🌹 وردة',20],['☕ قهوة',30],['🍵 شاي',40],['🧁 كب كيك',50],['🍫 شوكولاتة',60],['🎈 بالونة',80],['🧸 دبدوب',100],['💋 بوسة',120],['🌙 هلال',150],['⭐ نجمة',200],['🎤 مايك',250],['🎧 سماعة',300],['👠 كعب',350],['👜 شنطة',400],['💄 روج',450],['💎 ألماسة',500],['🌺 بوكيه ورد',600],['🦋 فراشة',700],['🕊️ حمامة',800],['🚗 عربية',1000],['🏍️ موتر',1200],['📱 تلفون',1500],['💍 خاتم',2000],['👑 تاج صغير',2500],['🐎 حصان',3000],['🦁 أسد',3500],['🐪 جمل',4000],['⛵ مركب نيل',4500],['👑 تاج دهب',5000],['🚙 لاندكروزر',6000],['🏝️ جزيرة',7000],['✈️ طيارة',8000],['🚀 صاروخ',9000],['🏰 قصر',10000],['💎💎 ألماسة كبيرة',12000],['🌋 بركان',15000],['🌌 مجرة',18000],['🛸 سفينة فضاء',20000],['👑👑 تاج الملك',25000],['🐉 تنين',30000],['🦄 يونيكورن',35000],['🔥 نار همس',40000],['⚡ برق',45000],['🌪️ إعصار',50000],['🏆 كأس همس ليف',60000],['💰 كنز',70000],['🌍 كوكب الأرض',80000],['☀️ شمس',90000],['👑✨ أسطورة همس ليف',100000]];
-function msg(t){alert(t)}
-function pay(a){if(coins<a){msg('كوينزك ما بتكفي، اشحن أول');return false}coins-=a;return true}
-function prize(list){return list[Math.floor(Math.pow(Math.random(),2)*list.length)]}
-function login(){let n=document.getElementById('name').value,p=document.getElementById('phone').value;
-if(!n
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>همس ليف</title><style>body{margin:0;background:#0d0d12;color:#fff;font-family:sans-serif;padding:16px;padding-bottom:80px}h1{color:#f5c542;text-align:center}input{width:100%;box-sizing:border-box;padding:14px;margin:6px 0;background:#1a1a24;color:#fff;border:1px solid #333;border-radius:12px}button{width:100%;padding:14px;margin:5px 0;background:#ff2e7e;color:#fff;border:0;border-radius:12px;font-weight:bold}.card{background:#1a1a24;padding:16px;margin:8px 0;border-radius:12px}.seats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.seat{width:56px;height:56px;border-radius:50%;background:#2a2a3a;display:flex;align-items:center;justify-content:center;font-size:24px}.on{background:#ff2e7e}.tabs{display:flex;position:fixed;bottom:0;right:0;left:0;background:#1a1a24}.tabs button{background:none;font-size:24px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.gift{background:#1a1a24;border-radius:12px;padding:8px;text-align:center;font-size:11px}.gift b{font-size:26px;display:block}#rain{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:center;justify-content:center;text-align:center;font-size:26px;z-index:9}</style></head><body><div id="rain" onclick="cr()">🌧️💰🌧️<br>اضغط واجمع</div><div id="a"></div><script>
+let L=0,N='',T=0,C=6000,F=12500,V=0,U=0,FL=0,P=0,M=0,R=null,PK=0,PO=0,RN=0,RG=0,MS=[],RC=['سارة: أهلاً بيكم 🌹','نور: مساء الخير'];
+let RM=[['غرفة الونسة السودانية','سارة',12,340],['سهرة الغناء','نور',8,512],['مسابقات وجوائز','ريم',20,890]];
+let GN='قلب,وردة,قهوة,شاي,كب كيك,شوكولاتة,بالونة,دبدوب,بوسة,هلال,نجمة,مايك,سماعة,كعب,شنطة,روج,ألماسة,بوكيه,فراشة,حمامة,عربية,موتر,تلفون,خاتم,تاج صغير,حصان,أسد,جمل,مركب,تاج دهب,لاندكروزر,جزيرة,طيارة,صاروخ,قصر,ألماسة كبيرة,بركان,مجرة,سفينة فضاء,تاج الملك,تنين,يونيكورن,نار همس,برق,إعصار,كأس همس,كنز,كوكب الأرض,شمس,أسطورة همس'.split(',');
+let GE='❤️ 🌹 ☕ 🍵 🧁 🍫 🎈 🧸 💋 🌙 ⭐ 🎤 🎧 👠 👜 💄 💎 🌺 🦋 🕊️ 🚗 🏍️ 📱 💍 👑 🐎 🦁 🐪 ⛵ 👑 🚙 🏝️ ✈️ 🚀 🏰 💎 🌋 🌌 🛸 👑 🐉 🦄 🔥 ⚡ 🌪️ 🏆 💰 🌍 ☀️ 👑'.split(' ');
+let GP=[10,20,30,40,50,60,80,100,120,150,200,250,300,350,400,450,500,600,700,800,1000,1200,1500,2000,2500,3000,3500,4000,4500,5000,6000,7000,8000,9000,10000,12000,15000,18000,20000,25000,30000,35000,40000,45000,50000,60000,70000,80000,90000,100000];
+function m(t){alert(t)}function pay(x){if(C<x){m('كوينزك ما بتكفي، اشحن أول');return 0}C-=x;return 1}
+function pr(l){return l[Math.floor(Math.pow(Math.random(),2)*l.length)]}
+function login(){let n=document.getElementById('n').value,p=document.getElementById('p').value;if(!n||!p)return m('اكتب اسمك ورقمك');N=n;L=1;r();m('أهلاً '+N)}
+function gift(i){if(pay(GP[i])){RC.push(N+' أهدى '+GE[i]+' '+GN[i]+' ل'+R[1]);r();m('وصلت، بيصلها '+(GP[i]*25)+' فول')}}
+function luck(x,a,b){if(!pay(x))return;let pool=GP.map((p,i)=>i).filter(i=>GP[i]>=a&&GP[i]<=b),i=pr(pool);r();m('🎁 طلعت '+GE[i]+' '+GN[i]+' بقيمة '+GP[i])}
+function rain(){if(RN)return m('المطر شغال');if(!pay(1000))return;RN=1;RG=0;RC.push('🌧️ '+N+' نزل مطر');document.getElementById('rain').style.display='flex';r();setTimeout(()=>{RN=0;document.getElementById('rain').style.display='none';m('جمعت '+RG)},30000)}
+function cr(){if(RN){let g=1+Math.floor(Math.random()*5);C+=g;RG+=g}}
+function games(){document.getElementById('x').innerHTML=`<button onclick="wheel()">🎡 عجلة الحظ 50</button><button onclick="pk()">⚔️ PK ادعم 100</button><button onclick="tre()">🎁 الكنز 100</button><button onclick="dice()">🎲 النرد 20</button><button onclick="guess()">🔢 خمن الرقم 30</button>`}
+function wheel(){if(pay(50)){let p=pr([0,10,20,50,100,200,500]);C+=p;r();m(p?'كسبت '+p:'حظ أوفر')}}
+function pk(){if(pay(100)){PK+=100;PO+=Math.floor(Math.random()*150);r();m('PK '+PK+' ضد '+PO)}}
+function tre(){if(pay(100)){let p=pr([10,50,100,300,1000]);C+=p;r();m('الكنز '+p)}}
+function dice(){if(pay(20)){let d=1+Math.floor(Math.random()*6);if(d==6)C+=100;r();m('جبت '+d)}}
+function guess(){let s=1+Math.floor(Math.random()*5),g=prompt('خمن 1 لي 5');if(g&&pay(30)){if(+g==s){C+=150;m('صاح كسبت 150')}else m('غلط، كان '+s);r()}}
+function gifts(){document.getElementById('x').innerHTML='<div class="grid">'+GN.map((g,i)=>`<div class="gift" onclick="gift(${i})"><b>${GE[i]}</b>${g}<br>${GP[i]}</div>`).join('')+'</div>'}
+function r(){let a=document.getElementById('a');if(!L){a.innerHTML=`<h1>🎙️ همس ليف</h1><p style="text-align:center;color:#aaa">ونسة سودانية لايف</p><input id="n" placeholder="اسمك"><input id="p" placeholder="رقم تلفونك"><button onclick="login()">دخول</button>`;return}
+let h=`<h1>🎙️ همس ليف</h1><p style="text-align:center">${N} | ${C} كوينز | ${F} فول</p>`;
+if(T==0&&R){h+=`<h2 style="text-align:center">${R[0]} - ${R[1]} 👑</h2>`+(PK?`<p style="text-align:center;color:#f5c542">⚔️ ${PK} | ${PO}</p>`:'')+'<div class="seats">'+Array.from({length:R[2]},(_,i)=>`<div class="seat ${i==1&&M?'on':''}">${i==0?'👑':i==1&&M?'🎙️':'🎤'}</div>`).join('')+`</div><button onclick="M=!M;r()">${M?'انزل من المايك':'اطلب مقعد مايك 🎤'}</button><button onclick="gifts()">🎁 الهدايا الـ50</button><button onclick="games()">🎮 الألعاب</button><button onclick="luck(300,10,500)">🥉 حظ 300</button><button onclick="luck(500,30,1000)">🥈 حظ 500</button><button onclick="luck(1000,20,5000)">🥇 حظ 1000</button><button onclick="rain()">🌧️ المطر 1000</button><div id="x"></div><hr>`+RC.map(c=>`<p>${c}</p>`).join('')+`<input id="rc" placeholder="اكتب في الغرفة"><button onclick="let v=document.getElementById('rc').value;if(v){RC.push(N+': '+v);r()}">إرسال</button><button onclick="R=null;M=0;r()">خروج</button>`}
+else if(T==0){h+=RM.map((x,i)=>`<div class="card" onclick="R=RM[${i}];r()"><b>${x[0]}</b><br>المضيفة ${x[1]} - ${x[2]} مقعد - ${x[3]} مستمع 🎤</div>`).join('')+`<button onclick="if(pay(5000)){V=1;r();m('بقيت VIP')}">👑 VIP - 5000</button><button onclick="if(!U){if(pay(1000)){U=1;r();m('اتفتح للأبد')}}else m(V?'غرفتك 20 مقعد':'غرفتك 12 مقعد')">إنشاء غرفة - 1000</button><h3 style="color:#f5c542">🏆 ترتيب اليوم</h3><p>1- سارة 125000 فول</p><p>2- نور 98000</p><p>3- ريم 76000</p>`}
+else if(T==1){h+='<p style="text-align:center">الشحن: بنكك / أوكاش / فوري</p>'+[[1000,50000],[5000,200000],[10000,350000],[50000,1500000]].map(p=>`<button onclick="m('حول للوكيل ${p[1]} وارفع الإشعار، عمولتو 10%')">${p[0]} كوينز = ${p[1]} جنيه</button>`).join('')}
+else if(T==2){h+=`<label><input type="checkbox" style="width:auto" ${FL?'checked':''} onchange="FL=this.checked;r()"> بنتابع بعض أنا وسارة</label>`;if(!P)h+=`<button onclick="if(FL){P=1;r();m('اتفتحت مجاناً')}else if(pay(20)){P=1;r();m('اتفتحت')}">${FL?'فتح مجاناً':'فتح سارة - 20'}</button>`;else h+=MS.map(x=>`<p>${x}</p>`).join('')+`<input id="pm" placeholder="رسالتك"><button onclick="let v=document.getElementById('pm').value;if(v){MS.push(v);r()}">إرسال</button>`}
+else{h+=`<p style="text-align:center">${N} | مستوى 1 ${V?'👑 VIP':''}</p><button onclick="if(F<10000)m('أقل من 10000');else{F-=10000;r();m('السحب الخميس')}">سحب الفول - أقل شي 10000</button><h3 style="color:#f5c542">🛠️ الإدارة</h3><button onclick="m('راجع بنكك')">طلبات الشحن: 3</button><button onclick="m('الخميس')">طلبات السحب: 2</button><button onclick="m('عمولة 10%')">الوكلاء</button><button onclick="m('ما في بلاغات')">البلاغات: 0</button>`}
+a.innerHTML=h+`<div class="tabs"><button onclick="T=0;r()">🎤</button><button onclick="T=1;r()">💰</button><button onclick="T=2;r()">💬</button><button onclick="T=3;r()">👤</button></div>`}
+r();
+</script></body></html>
