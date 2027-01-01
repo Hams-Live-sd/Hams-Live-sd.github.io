@@ -13,7 +13,7 @@ if(on){track&&track.close();await client.leave();on=false;b.textContent='🎙️
 b.textContent='⏳ جاري الدخول...';
 client=AgoraRTC.createClient({mode:'rtc',codec:'vp8'});
 client.on('user-published',async(u,t)=>{await client.subscribe(u,t);if(t==='audio')u.audioTrack.play()});
-await client.join('28914392ded944a68e571af06c004a13','Hams-Live','007eJxTYDDSlZhh9Fo8hVVX+HHk+jkXu99EhjLIH8yM3Cqzutx0520FBiMLS0MTY0ujlNQUSxOTRDOLVFNzw8Q0A7NkAwOTREPj0kbz7IZARobXO1mZmRgYwRDE52TwSMwt1vXJLEtlYGCCC7MwGBoYGAIAAtIgDg==',1001);
+await client.join('28914392ded944a68e571af06c004a13','Hams-Live','007eJxTYDDSlZhh9Fo8hVVX+HHk+jkXu99EhjLIH8yM3Cqzutx0520FBiMLS0MTY0ujlNQUSxOTRDOLVFNzw8Q0A7NkAwOTREPj0kbz7IZARobXO1mZmRgYwRDE52TwSMwt1vXJLEtlYGCCC7MwGBoYGAIAAtIgDg==',Math.floor(Math.random()*90000)+1000);
 track=await AgoraRTC.createMicrophoneAudioTrack();
 await client.publish(track);
 on=true;b.textContent='🔴 انت على المايك، اضغط للخروج';
