@@ -4,8 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>همس ليف</title>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
 body{margin:0;background:#0d0d12;color:#fff;font-family:sans-serif;padding:16px;padding-bottom:80px}
 h1{color:#f5c542;text-align:center}
@@ -28,12 +26,16 @@ button{width:100%;padding:14px;margin:5px 0;background:#ff2e7e;color:#fff;border
 <div id="rain" onclick="cr()">🌧️💰🌧️<br>اضغط واجمع</div>
 <div id="a"></div>
 <script>
-let db=null,CR=[],L=0,N='',T=0,C=6000,F=12500,V=0,U=0,FL=0,P=0,M=0,R=null,PK=0,PO=0,RN=0,RG=0,AD=0,MS=[];
+let API='https://firestore.googleapis.com/v1/projects/hams-live/databases/(default)/documents/chargeRequests';
+let CR=[],L=0,N='',T=0,C=6000,F=12500,V=0,U=0,FL=0,P=0,M=0,R=null,PK=0,PO=0,RN=0,RG=0,AD=0,MS=[];
 let RC=['سارة: أهلاً بيكم 🌹','نور: مساء الخير'];
 function m(t){alert(t)}
-function add(c,p){if(!db)return m('Firebase ما اتصل، جرب تاني');db.collection('chargeRequests').add({name:N,coins:c,price:p,time:Date.now()}).then(()=>m('اتسجل طلبك: '+c+' كوينز، حول '+p+' جنيه للوكيل')).catch(e=>m('ما اتسجل: '+e.message))}
-function ok(i){let x=CR[i];db.collection('chargeRequests').doc(x[3]).delete();m('قبلت طلب '+x[0]+' ✅')}
-function no(i){let x=CR[i];db.collection('chargeRequests').doc(x[3]).delete();m('رفضت طلب '+x[0])}
+function loadCR(){fetch(API).then(x=>x.json()).then(d=>{CR=(d.documents||[]).map(o=>[o.fields.name.stringValue,o.fields.coins.integerValue,o.fields.price.integerValue,o.name]);if(L&&T==3)r()}).catch(e=>console.log(e))}
+setInterval(loadCR,5000);loadCR();
+function add(c,p){fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{name:{stringValue:N},coins:{integerValue:c},price:{integerValue:p}}})}).then(x=>x.json()).then(d=>{if(d.error)m('ما اتسجل: '+d.error.message);else m('اتسجل طلبك: '+c+' كوينز، حول '+p+' جنيه للوكيل')}).catch(e=>m('ما اتسجل: '+e.message))}
+function del(i,msg){fetch('https://firestore.googleapis.com/v1/'+CR[i][3],{method:'DELETE'}).then(()=>{m(msg);loadCR()})}
+function ok(i){del(i,'قبلت طلب '+CR[i][0]+' ✅')}
+function no(i){del(i,'رفضت طلب '+CR[i][0])}
 let RM=[['غرفة الونسة السودانية','سارة',12,340],['سهرة الغناء','نور',8,512],['مسابقات وجوائز','ريم',20,890]];
 let GN='قلب,وردة,قهوة,شاي,كب كيك,شوكولاتة,بالونة,دبدوب,بوسة,هلال,نجمة,مايك,سماعة,كعب,شنطة,روج,ألماسة,بوكيه,فراشة,حمامة,عربية,موتر,تلفون,خاتم,تاج صغير,حصان,أسد,جمل,مركب,تاج دهب,لاندكروزر,جزيرة,طيارة,صاروخ,قصر,ألماسة كبيرة,بركان,مجرة,سفينة فضاء,تاج الملك,تنين,يونيكورن,نار همس,برق,إعصار,كأس همس,كنز,كوكب الأرض,شمس,أسطورة همس'.split(',');
 let GE='❤️ 🌹 ☕ 🍵 🧁 🍫 🎈 🧸 💋 🌙 ⭐ 🎤 🎧 👠 👜 💄 💎 🌺 🦋 🕊️ 🚗 🏍️ 📱 💍 👑 🐎 🦁 🐪 ⛵ 👑 🚙 🏝️ ✈️ 🚀 🏰 💎 🌋 🌌 🛸 👑 🐉 🦄 🔥 ⚡ 🌪️ 🏆 💰 🌍 ☀️ 👑'.split(' ');
@@ -93,11 +95,6 @@ h+=`<button onclick="m('الخميس')">طلبات السحب: 2</button><button
 a.innerHTML=h+`<div class="tabs"><button onclick="T=0;r()">🎤</button><button onclick="T=1;r()">💰</button><button onclick="T=2;r()">💬</button><button onclick="T=3;r()">👤</button></div>`;
 }
 r();
-try{
-firebase.initializeApp({apiKey:"AIzaSyD68iPeeMR24Jja8GMFeHb38WxwBsaQRvk",authDomain:"hams-live.firebaseapp.com",projectId:"hams-live",storageBucket:"hams-live.firebasestorage.app",messagingSenderId:"533346193249",appId:"1:533346193249:web:28dbace8ce0bbc899c3f20"});
-db=firebase.firestore();
-db.collection('chargeRequests').onSnapshot(s=>{CR=s.docs.map(d=>[d.data().name,d.data().coins,d.data().price,d.id]);if(L)r()},e=>console.log(e));
-}catch(e){console.log(e)}
 </script>
 </body>
 </html>
