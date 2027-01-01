@@ -1,5 +1,5 @@
 setInterval(function(){
- var m=document.getElementById('main');
+ var m=document.getElementById('a');
  if(!m||typeof PH=='undefined'||!PH)return;
  if(m.innerText.indexOf('تسجيل الخروج')<0)return;
  if(document.getElementById('ebox'))return;
