@@ -1,6 +1,6 @@
 setInterval(function(){
  var m=document.getElementById('a');
- if(!m||typeof PH=='undefined'||!PH)return;
+ if(!m)return;var PH=localStorage.getItem('ph')||'me';
  if(m.innerText.indexOf('تسجيل الخروج')<0)return;
  if(document.getElementById('ebox'))return;
  var pic=localStorage.getItem('pic_'+PH)||'';
